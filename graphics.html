@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        canvas{
+            border: 2px solid black;
+        }
+        #phover{
+            position: absolute;
+            left: 30px;
+        }
+        #pgravity{
+            position: absolute;
+            left: 530px;
+        }
+        p{
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="simpleArc">
+        
+    </canvas>
+
+    <canvas id="movingCircle">
+
+    </canvas>
+
+    <canvas id="manyCircles">
+
+    </canvas>
+
+    <canvas id="hoverAnimation">
+
+    </canvas>
+    <p id="phover">*Hover over the canvas to see animation</p>
+
+    <canvas id="gravity">
+
+    </canvas>
+
+    <canvas id="trial">
+        <div id="inside"><a href="#">Checking</a></div>
+    </canvas>
+    <p id="pgravity">*Click to restart the bouncing animation</p>
+    <script>
+        //---------code to create a simple arc-------------
+
+        let canvas1 = document.getElementById("simpleArc");
+        canvas1.height = 500;
+        canvas1.width = 300;
+
+        let c1 = canvas1.getContext('2d');
+
+        c1.beginPath();
+        c1.arc(150,100,100,0,Math.PI * 0.5,false);
+        c1.strokeStyle = 'red';
+        c1.stroke();
+        c1.beginPath();
+        c1.arc(150,100,100,Math.PI * 0.5,Math.PI * 1,false);
+        c1.strokeStyle = "blue";
+        c1.stroke();
+
+        //------code to create and move a circle-----------
+
+        let canvas2 = document.getElementById("movingCircle");
+        canvas2.height = 500;
+        canvas2.width = 500;
+
+        let c2 = canvas2.getContext('2d');
+
+        let radius = 30;
+        let x = Math.random() * (canvas2.width - radius*2) + radius;
+        let dx = (Math.random() - 0.5) * 9;
+        let y = Math.random() * (canvas2.height - radius*2) + radius;
+        let dy = (Math.random() - 0.5) * 5;
+
+        function animate1(){
+            requestAnimationFrame(animate1);
+
+            c2.clearRect(0,0,canvas2.width,canvas2.height);
+            c2.beginPath();
+            c2.arc(x,y,radius,0,Math.PI * 2,true);
+            c2.strokeStyle = 'red';
+            c2.stroke();
+
+            if(x + radius > canvas2.width || x - radius < 0) dx = -dx;
+            if(y + radius > canvas2.height || y - radius < 0) dy = -dy;     
+            
+            x += dx;
+            y += dy;
+        }
+
+        animate1();
+
+        //----------code to create and move as many circles as we want-------------
+        //----------object oriented approach----------------------
+
+        let canvas3 = document.getElementById("manyCircles");
+        canvas3.height = 500;
+        canvas3.width = 500;
+
+        let c3 = canvas3.getContext('2d');
+
+        //--------this is put here just for convenience and this block belongs to cansvas4----------
+
+        let canvas4 = document.getElementById("hoverAnimation");
+        canvas4.height = 500;
+        canvas4.width = 500;
+
+        let c4 = canvas4.getContext('2d');
+
+        let mouse = {
+            x : undefined,
+            y : undefined
+        };
+
+        canvas4.addEventListener("mousemove" , function(event){
+            let rect = canvas4.getBoundingClientRect();
+            mouse.x = event.clientX - rect.left;
+            mouse.y = event.clientY - rect.top;
+        })
+
+        let colorArray = [
+            '#ffaa33',
+            '#99ffaa',
+            '#00ff00',
+            '#4411aa',
+            '#ff1100',
+            '#ff1234'
+        ];
+
+        //-------------------------------------------------------------------
+
+        let friction = 0.9; // for canvas5
+        let gravity = 1; //for canvas5
+
+        function Circle(x,y,dx,dy,radius,context,canvas){
+            this.x = x;
+            this.y = y;
+            this.dx = dx;
+            this.dy = dy;
+            this.radius = radius;
+            this.context = context;
+            this.canvas = canvas;
+            this.minRadius = radius;
+            this.maxRadius = radius * 20;
+            this.color = colorArray[Math.floor(Math.random() * colorArray.length)];
+
+            this.draw = function(){
+                this.context.beginPath();
+                this.context.arc(this.x , this.y , this.radius , 0 , Math.PI * 2 , false);
+                this.context.strokeStyle = 'red';
+                this.context.stroke();
+                this.context.fillStyle = this.color;
+                this.context.fill();
+            }
+
+            this.update = function(){
+                if(this.x + this.radius + this.dx > this.canvas.width || this.x - this.radius < 0) this.dx = -this.dx;
+                if(this.y + this.radius + this.dy > this.canvas.height || this.y - this.radius < 0) this.dy = -this.dy;
+
+                this.x += this.dx;
+                this.y += this.dy;
+
+                this.draw();
+            }
+
+            this.hoverUpdate = function(){
+                if(this.x + this.radius + this.dx > this.canvas.width || this.x - this.radius < 0) this.dx = -this.dx;
+                if(this.y + this.radius + this.dy > this.canvas.height || this.y - this.radius < 0) this.dy = -this.dy;
+
+                this.x += this.dx;
+                this.y += this.dy;
+
+                //the extra part added for update function--
+
+                if(mouse.x - this.x < 30 && mouse.x - this.x > -30
+                    && mouse.y - this.y < 30 && mouse.y - this.y > -30 ){
+                        if(this.radius < this.maxRadius) this.radius += 3;
+                        // this.fill();
+                }else if(this.radius > this.minRadius) this.radius -= 1;
+
+                this.draw();
+            }
+
+            this.gravityUpdate = function(){
+                if(this.x + this.dx + this.radius > canvas5.width || this.x - this.radius < 0){
+                    this.dx = -this.dx;
+                }
+
+                if(this.y + this.dy + this.radius > canvas5.height){
+                    this.dy = -this.dy * friction;
+                }else{
+                    this.dy += gravity;
+                }
+
+                this.x += this.dx;
+                this.y += this.dy;
+                this.draw();
+            }
+        }
+
+        let circleArray = [];
+
+        for(let i=0;i<200;i++){
+            
+            let radius = Math.random() * 30 + 4;
+            let x = Math.random() * (canvas3.width - radius * 2) + radius;
+            let dx = (Math.random() - 0.5) * 3;
+            let y = Math.random() * (canvas3.height - radius * 2) + radius;
+            let dy = (Math.random() - 0.5) * 2;
+
+            circleArray.push(new Circle(x,y,dx,dy,radius,c3,canvas3));
+        }
+
+        function animate2(){
+            requestAnimationFrame(animate2);
+
+            c3.clearRect(0,0,canvas3.width,canvas3.height);
+
+            for(let i=0 ; i < circleArray.length ; i++){
+                circleArray[i].update();
+            }
+        }
+
+        animate2();
+        //-----------------------------------------------------------------------------------------
+
+        //-----Hover animation with circles-------------
+
+        let circleArray2 = [];
+
+        for(let i=0;i<500;i++){
+            
+            let radius = Math.random() * 3 + 1;
+            let x = Math.random() * (canvas4.width - radius * 2) + radius;
+            let dx = (Math.random() - 0.5) * 3;
+            let y = Math.random() * (canvas4.height - radius * 2) + radius;
+            let dy = (Math.random() - 0.5) * 2;
+
+            circleArray2.push(new Circle(x,y,dx,dy,radius,c4,canvas4));
+        }
+
+        function animate4(){
+            requestAnimationFrame(animate4);
+
+            c4.clearRect(0,0,canvas4.width , canvas4.height);
+
+            for(let i=0 ; i < circleArray2.length ; i++){
+                circleArray2[i].hoverUpdate();
+            }
+        }
+        animate4();
+
+        //----------------------------------------------------------
+
+        //---------------Gravity animation-------------------
+
+        let ballArray;
+
+        let canvas5 = document.getElementById("gravity");
+        let c5 = canvas5.getContext('2d');
+
+        canvas5.width = 500;
+        canvas5.height = 500;
+
+        function init(){
+            ballArray = [];
+            for(let i=0 ; i < 400 ; i++){
+                let radius = Math.random() * 30;
+                let x = Math.random() * (canvas5.width - radius*2) + radius;
+                let dx = Math.random() * 4 - 2;
+                let y = Math.random() * (canvas5.height - radius*2) + radius;
+                let dy = Math.random() * 2 + 1;
+
+                ballArray.push(new Circle(x,y,dx,dy,radius,c5,canvas5));
+
+            }
+        }
+
+        addEventListener("click" , function(){
+            init();
+        })
+
+        function animate5(){
+            requestAnimationFrame(animate5);
+
+            c5.clearRect(0,0,canvas5.width,canvas5.height);
+
+            for(let i=0 ; i < ballArray.length; i++){
+                ballArray[i].gravityUpdate();
+            }
+        }
+
+        init();
+        animate5();
+    </script>
+</body>
+</html>

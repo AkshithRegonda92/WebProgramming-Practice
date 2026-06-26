@@ -1,0 +1,106 @@
+1.To evaluate something inside the strings we use a combination of template literals(``) and the dollar symbol(${}). This will tell the JavaScript to evaluate the expression in the dollar symbol.
+
+Example for the above point : console.log("Hello , ${name}"); will print 'Hello , ${name}' to the console but if write it with the template literals `Hello , ${name}` - it will print the required message to the console.
+
+Transition just tells the browser that if a property for which the transition is applied, changes later, then animate them smoothly. - This is how transitions on hover works. 
+
+-------------------------------------------------------------------------------
+
+-----------------------------CANVAS NOTES--------------------------------------
+
+When we try to resize the html canvas element using css we see that the element does not grow as expected. So it is better to resize the element using JavaScript. 
+
+To set the height and width attributes of the canvas element as that of the window dimensions we use 
+
+var canvas = document.querySelector("canvas");
+
+canvas.width = window.innerWidth;
+
+canvas.height = window.innerHeight; 
+// until this we have created a canvas element to draw on but still did not create a brush or a pen to draw. 
+
+var c = canvas.getContext('2d');
+//it is basically an object that contains many built-in functions to draw different shapes on the canvas element. And we use this "c" object to draw anything on the canvas.
+
+//drawing a rectangle 
+
+c.fillStyle = "red"; //this gets applied to all the rectangles created below this line. Until, another fillStyle is applied.
+
+c.fillRect(x,y,width,height); // (x,y) are the coordinates on the screen where the rectangle is placed.
+
+//drawing a line
+
+c.beginPath(); //tells the browser that we wanna start a path or a line.
+c.moveTo(x,y); //start of the line.
+
+c.lineTo(x1,y1); //till this point we told the browser that we have a plan to draw a line from (x,y) to (x1,y1) and then place pencil or the "c" at (x1,y1).But nothing is drawn on the canvas till now.
+
+c.lineTo(x2,y2); //line from (x1,y1) to (x2,y2).
+c.strokeStyle = "blue"; //line colour
+c.stroke(); //the line is now drawn on the canvas. 
+
+//drawing an arc or a circle
+
+c.beginPath();
+c.arc(x,y,radius,startAngle(radians),endAngle(radians),counterClockWise(true or false));
+c.strokeStyle = "green";
+c.stroke();
+
+//now instead of fixing x,y for multiple circles that we draw on the canvas sheet we use loops to randomize the position of the circles.
+
+//NOTE that when using coordinates to draw any shapes for ex circle,(0,0) for that particular canvas is the top left point of that canvas and x,y increases accordingly.
+-------------------------------------------------------------------------------
+
+------------------------NOTE-RELATED TO JavaScript OBJECT----------------------
+
+There are several methods to create an object in JavaScript.
+    -> let obj = [key : value];
+    -> let obj = new Object(); // creation
+        obj.name = "akshith";
+        obj.age = "12"; // creating properties
+    -> function Circle(radius){
+        this.radius = radius ; 
+        // the first letter of the function's name must be a capital letter which tells the browser that it is an object.
+    }
+        let c1 = new Circle(20);
+    -> class Person{
+        constructor(name,age){
+            this.name = name;
+            this.age = age;
+        }
+    }
+        let p1 = new Person("akshit",18);
+    -> let proto = {
+        greet(){
+            console.log("hello world");
+        }
+    } // the prototype
+        let obj = Object.create(proto);
+        obj.name = "akshith"; // a new object is created from a prototype(proto) and gets it new properties added.
+
+These are the 5 ways by which we create an object.
+
+-------------------------------------------------------------------------------
+
+--------------------------NOTE RELATED TO ANIMATION----------------------------
+
+In animation for calling the function itself multiple times we prefer using requestAnimateFrame(functionName); over recursive calling bcuz of the call stack issue.
+
+The requestAnimateFrame does not use call stack. Instead it sets a schedule for the function itself to run again later. It adjusts to 60hz and 120Hz refresh rate displays accordingly so that the animation appears smooth.
+
+It happens like this lets say that the function A has to loop. 
+    ->A Finishes
+    ->Browser Schedules A 
+    ->A Finishes
+    ->Browsers Schedules A again
+    -> -----
+    -> ----- 
+
+It is just the same of using setTimeOut(A,60);
+But it does not change the delay time dyamically for different screens.
+
+-------------------------------------------------------------------------------
+
+------------------------------GENERAL NOTES------------------------------------
+
+To access the attributes of an element like height,width,etc that are set using css(not inline) we cant directly use element.style.attribute because it returns an empty string for attributes that are set using css(not inline).So to access them we use a method getComputedStyle(element).attribute

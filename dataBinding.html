@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        table{
+            width: 80%;
+            margin: 10%;
+            border-collapse: collapse;
+        }
+
+        tr{
+            background-color: antiquewhite;
+            color: black;
+        }
+        th,td{
+            border: 1px solid #ccc;
+            padding: 4px;
+            text-align: center;
+        }
+
+
+    </style>
+</head>
+<body>
+    <h3>In the older versions(when internet explorer was used widely) the data source is linked to the html file and then the browser converts it into a tabular form. and this gets updated when the data in the source file is updated. This is not a optimistic approach and is not practised in recent times.</h3>
+
+    <h2>At present dataBinding works with the help of JavaScript and is as follows-</h2>
+
+    <table id="studentTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>RollNo</th>
+                <th>Department</th>
+                <th>Score</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+    <h4>We can even update the table using JavaScript functions</h4>
+
+    <script>
+        let students = [
+            { name: "Alice", roll: "CS001", dept: "CSE", score: 88 },
+            { name: "Bob", roll: "CS002", dept: "CSE", score: 74 },
+            { name: "Charlie", roll: "CS003", dept: "ECE", score: 91 },
+            { name: "Diana", roll: "CS004", dept: "CSE", score: 63 },
+            { name: "Ethan", roll: "CS005", dept: "EEE", score: 55 }
+        ];
+
+        function bindTable(data){
+            let tbody = document.getElementById("tableBody");
+
+            tbody.innerHTML = "";
+
+            for(let i=0;i < data.length; i++){
+
+                // creating a row
+                let tr = document.createElement("tr"); 
+
+                //adding html of the created row
+                tr.innerHTML += 
+                    "<td>" + data[i].name + "</td>" + 
+                    "<td>" + data[i].roll + "</td>" + 
+                    "<td>" + data[i].dept + "</td>" + 
+                    "<td>" + data[i].score + "</td>" ;
+
+                //appending the row to the table body
+                tbody.appendChild(tr);
+                
+            }
+        }
+
+        bindTable(students);
+    </script>
+</body>
+</html>

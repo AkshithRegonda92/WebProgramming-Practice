@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="demo filter">ORIGINAL</div>
+    <div class="demo1 filter">Div 2</div>
+    <div class="demo2 filter">Div 3</div>
+    <div class="demo3 filter">Div 4</div>
+    <div class="demo4 filter">Div 5</div>
+    <div class="demo5 filter">Div 6</div>
+    <div class="demo6 filter">Div 7</div>
+    <div class="demo7 filter">Div 8</div>
+    <div class="demo8 filter">Div 9</div>
+    <div class="demo9 filter">Div 10</div>
+    <div class="demo10 filter">Div 11</div>
+    <div id="demo11" class="filter">Div 12</div>
+    <input type="range" id="blurSlider" min="0" max="20">
+    
+    <script>
+        let photo = document.getElementById("demo11");
+        let blurimg = document.getElementById("blurSlider");
+
+        function applyFilter(){
+            photo.style.filter = `blur(${blurimg.value}px)`;
+        }
+
+        blurimg.addEventListener("input" , applyFilter);
+    </script>
+</body>
+</html>

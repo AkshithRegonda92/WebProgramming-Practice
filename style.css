@@ -1,0 +1,111 @@
+.filter{
+    margin: 30px;
+    width: 200px;
+    height: 200px;
+    border: 2px solid black;
+    background-color: rgb(25, 105, 175);
+    font-size: 18px;
+    background-image: url("photo1.png");
+    display: inline-block;
+}
+
+.demo{
+    filter: none;
+}
+
+.demo1{
+    filter: contrast(2);
+}
+
+.demo2{
+    filter: blur(4px);
+}
+
+.demo3{
+    filter: grayscale(1);
+}
+.demo4{
+    filter: sepia(0.8);
+}
+.demo5{
+    filter: hue-rotate(90deg); 
+    /* rotates all the used colors in the element by deg in the color wheel */
+}
+.demo6{
+    filter: invert(1);
+}
+.demo7{
+    filter: opacity(0.5);
+}
+.demo8{
+    filter: saturate(1.5);
+}
+.demo9{
+    filter: drop-shadow(2px 2px 4px black);
+}
+.demo10{
+    filter: contrast(2) blur(1px) grayscale(0.2) sepia(0.2) invert(0) opacity(0.8) saturate(2) drop-shadow(2px 2px 4px black);
+}
+
+.hover{
+    height: 200px;
+    width: 200px;
+    display: inline-block;
+    margin: 20px;
+    background-color: rgb(12, 98, 173);
+    border: 2px solid black;
+}
+
+
+.hover:hover{
+    transform: scale(1.1);
+    background: red;
+    color: black;
+}
+
+.onOriginal{
+    transition: background 2.3s ease, transform 2.3s ease;
+}
+
+.onHover:hover{
+    transition: background 2.3s ease, transform 2.3s ease;
+}
+
+.types{
+    margin: 30px;
+    width: 200px;
+    height: 200px;
+    border: 2px solid black;
+    background-color: rgb(15, 76, 137);
+    font-size: 18px;
+    position: relative;
+}
+
+.linear{
+    transition: left 1s linear;
+    left: 5px;
+}
+
+.easeIn{
+    transition: left 1s ease-in;
+    left: 5px;
+}
+
+.easeOut{
+    transition: left 1s ease-out;
+    left: 5px;
+}
+
+.easeInOut{
+    transition: left 1s ease-in-out;
+    left: 5px;
+}
+
+.steps{
+    transition: left 1s steps(5);
+    left: 5px;
+}
+
+.types:hover{
+    left: 100px;
+}
